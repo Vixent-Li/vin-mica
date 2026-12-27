@@ -1,0 +1,106 @@
+/* ---------------------------------------------------------------------------
+   vin-mica-glass · L2 取值层（VIN-Mica 云母玻璃风格包）
+   作用域：[data-style="vin-mica-glass"]（默认=浅色纸感）+ [data-theme='dark']（暗夜炭灰）
+   契约：design.pack.json（type_scale/圆角/动效）· STYLE.md（L2/L3 分层与语义口径）
+   说明：运行时 desktop/themes.json 经内联注入覆盖同名槽位（L3 产品换肤能力，内联优先）。
+   分层见 docs/universal-standards.md §7；本文件只放取值，组件样式在 theme.css。
+--------------------------------------------------------------------------- */
+[data-style="vin-mica-glass"] {
+  color-scheme: light;
+
+  /* 色彩：云母浅灰基底 + 高对比深墨（运行时可被 desktop/themes.json 注入覆盖） */
+  --color-bg: #eef1f6;
+  --color-surface: #fbfcfe;
+  --color-surface-2: #e3e8f0;
+  --color-ink: #0f172a;
+  --color-ink-soft: #4b5565;
+  --color-line: rgba(15, 23, 42, 0.11);
+  --color-accent: #5f7f6c;
+  --color-accent-soft: rgba(95, 127, 108, 0.16);
+  --color-danger: #b0564a;
+  --color-ok: #4f7d4a;
+  --color-scrim: rgba(15, 23, 42, 0.38);
+
+  /* 语义状态色（L1 四槽位：ok / warn / stop / error）：warn/stop 为状态色默认不随 palette 漂移 */
+  --color-warn: #a3813e;
+  --color-stop: #767d85;
+  --color-error: var(--color-danger); /* error = danger 语义别名（历史命名），随 palette 联动 */
+
+  /* 柔和阴影：Bento 错落立体感（仅轻投影，禁止大面积光晕） */
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 28px -14px rgba(15, 23, 42, 0.18);
+  --shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.08), 0 20px 40px -18px rgba(15, 23, 42, 0.24);
+
+  /* 云母玻璃：顶部 1px 折射高光 + 内微光 */
+  --glass-edge: rgba(255, 255, 255, 0.92);
+  --glass-edge-strong: rgba(255, 255, 255, 1);
+  --glass-sheen: rgba(255, 255, 255, 0.6);
+
+  /* 流光呼吸背景（Ambient Aurora Drift）与液态流光（Liquid Shimmer） */
+  --aurora-a: rgba(96, 165, 250, 0.16);
+  --aurora-b: rgba(167, 139, 250, 0.13);
+  --aurora-c: rgba(52, 211, 153, 0.1);
+  --shimmer-b: rgba(255, 255, 255, 0.6);
+
+  /* 圆角：10px~18px，chip 胶囊除外 */
+  --radius-bento: 16px;
+  --radius-sm: 10px;
+  --radius-chip: 999px;
+
+  /* 缓动与时长：柔性过渡 + 果冻回弹 + Q 弹阻尼 */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-jelly: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-soft: 220ms;
+  --duration-slow: 320ms;
+
+  /* 高对比：勾选框对勾（深填充配纯白对勾，严禁暗对勾压深底） */
+  --check-mark: #ffffff;
+
+  /* 云母微点几何底纹 + 悬停随动微光 */
+  --mica-dot: rgba(15, 23, 42, 0.05);
+  --glow-follow: rgba(255, 255, 255, 0.55);
+
+  /* 全局字号缩放（useUiScale 写入） */
+  --font-scale: 1;
+
+  /* 间距密度倍率（useUiScale 写入：紧凑 0.85 / 标准 1 / 宽松 1.18） */
+  --space-scale: 1;
+}
+
+[data-style="vin-mica-glass"][data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0d0f14;
+  --color-surface: #151a22;
+  --color-surface-2: #222a35;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #aeb9c8;
+  --color-line: rgba(226, 232, 240, 0.15);
+  --color-accent: #7fa08a;
+  --color-accent-soft: rgba(127, 160, 138, 0.18);
+  --color-danger: #c98a7c;
+  --color-ok: #8fb585;
+  --color-scrim: rgba(0, 0, 0, 0.5);
+
+  /* 语义状态色（暗夜） */
+  --color-warn: #c4a366;
+  --color-stop: #8b929c;
+  --color-error: var(--color-danger);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 32px -16px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 22px 46px -20px rgba(0, 0, 0, 0.6);
+
+  --glass-edge: rgba(255, 255, 255, 0.22);
+  --glass-edge-strong: rgba(255, 255, 255, 0.34);
+  --glass-sheen: rgba(255, 255, 255, 0.12);
+
+  --aurora-a: rgba(96, 165, 250, 0.11);
+  --aurora-b: rgba(167, 139, 250, 0.09);
+  --aurora-c: rgba(52, 211, 153, 0.07);
+  --shimmer-b: rgba(255, 255, 255, 0.3);
+
+  /* 暗夜高对比：亮填充配深炭对勾 */
+  --check-mark: #0d0f14;
+  --mica-dot: rgba(226, 232, 240, 0.06);
+  --glow-follow: rgba(255, 255, 255, 0.08);
+}

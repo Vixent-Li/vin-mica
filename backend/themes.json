@@ -1,0 +1,271 @@
+{
+  "_comment": "用法：直接修改下方颜色值即可自定义主题（值为 CSS 颜色字面量），改完重启应用生效。default_palette 指定默认配色 id；每套 palette 的 light / dark 各含 14 个 CSS 变量，请勿增删键名。ui_schemes 为应用 UI 主题配色（强调色与笔记分类色，与 palette 解耦），可在设置中心切换，每套 light / dark 各含 5 个变量（--color-accent、--color-accent-soft、--cat-work、--cat-idea、--cat-life），请勿增删键名。",
+  "version": 1,
+  "default_palette": "bamboo",
+  "palettes": [
+    {
+      "id": "bamboo",
+      "name": "墨竹青 Bamboo",
+      "dot": "#7A8F7B",
+      "light": {
+        "--color-bg": "#EDF2F2",
+        "--color-surface": "#FBFDFC",
+        "--color-surface-2": "#E2E9E7",
+        "--color-ink": "#101A1C",
+        "--color-ink-soft": "#4A5855",
+        "--color-line": "rgba(16, 26, 28, 0.12)",
+        "--color-accent": "#5F9168",
+        "--color-accent-soft": "rgba(95, 145, 104, 0.18)",
+        "--color-danger": "#B24F3E",
+        "--color-ok": "#5E8C48",
+        "--shadow-soft": "0 1px 2px rgba(16, 26, 28, 0.06), 0 12px 28px -14px rgba(16, 26, 28, 0.18)",
+        "--cat-work": "#5E8FB4",
+        "--cat-idea": "#DE8B49",
+        "--cat-life": "#6FA04F"
+      },
+      "dark": {
+        "--color-bg": "#0C1211",
+        "--color-surface": "#151E1D",
+        "--color-surface-2": "#212B2A",
+        "--color-ink": "#F6FAF8",
+        "--color-ink-soft": "#ADBAB5",
+        "--color-line": "rgba(220, 234, 228, 0.15)",
+        "--color-accent": "#8CBC97",
+        "--color-accent-soft": "rgba(140, 188, 151, 0.18)",
+        "--color-danger": "#DE8271",
+        "--color-ok": "#93C07E",
+        "--shadow-soft": "0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 30px -14px rgba(0, 0, 0, 0.50)",
+        "--cat-work": "#74A2C6",
+        "--cat-idea": "#EE9C60",
+        "--cat-life": "#82B263"
+      }
+    },
+    {
+      "id": "terracotta",
+      "name": "暖陶砂 Terracotta",
+      "dot": "#B57F63",
+      "light": {
+        "--color-bg": "#F2F0F1",
+        "--color-surface": "#FDFBF9",
+        "--color-surface-2": "#E9E2DA",
+        "--color-ink": "#1C1512",
+        "--color-ink-soft": "#574C42",
+        "--color-line": "rgba(28, 21, 18, 0.12)",
+        "--color-accent": "#BD7B57",
+        "--color-accent-soft": "rgba(189, 123, 87, 0.18)",
+        "--color-danger": "#BF4A32",
+        "--color-ok": "#5F8A42",
+        "--shadow-soft": "0 1px 2px rgba(28, 21, 18, 0.06), 0 12px 28px -14px rgba(28, 21, 18, 0.18)",
+        "--cat-work": "#5E8FB4",
+        "--cat-idea": "#DE8B49",
+        "--cat-life": "#6FA04F"
+      },
+      "dark": {
+        "--color-bg": "#110F0E",
+        "--color-surface": "#1B1714",
+        "--color-surface-2": "#272119",
+        "--color-ink": "#FBF9F7",
+        "--color-ink-soft": "#BBB2A8",
+        "--color-line": "rgba(240, 230, 222, 0.15)",
+        "--color-accent": "#D69A7A",
+        "--color-accent-soft": "rgba(214, 154, 122, 0.18)",
+        "--color-danger": "#E2806A",
+        "--color-ok": "#95BE76",
+        "--shadow-soft": "0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 30px -14px rgba(0, 0, 0, 0.50)",
+        "--cat-work": "#74A2C6",
+        "--cat-idea": "#EE9C60",
+        "--cat-life": "#82B263"
+      }
+    },
+    {
+      "id": "mist",
+      "name": "静谧雾蓝 Mist Blue",
+      "dot": "#6F8A96",
+      "light": {
+        "--color-bg": "#EEF1F6",
+        "--color-surface": "#FBFCFE",
+        "--color-surface-2": "#E3E8F0",
+        "--color-ink": "#0F172A",
+        "--color-ink-soft": "#4B5565",
+        "--color-line": "rgba(15, 23, 42, 0.12)",
+        "--color-accent": "#5C8CA6",
+        "--color-accent-soft": "rgba(92, 140, 166, 0.18)",
+        "--color-danger": "#B24338",
+        "--color-ok": "#4E8B43",
+        "--shadow-soft": "0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 28px -14px rgba(15, 23, 42, 0.18)",
+        "--cat-work": "#5E8FB4",
+        "--cat-idea": "#DE8B49",
+        "--cat-life": "#6FA04F"
+      },
+      "dark": {
+        "--color-bg": "#0D0F14",
+        "--color-surface": "#151A22",
+        "--color-surface-2": "#222A35",
+        "--color-ink": "#F8FAFC",
+        "--color-ink-soft": "#AEB9C8",
+        "--color-line": "rgba(226, 232, 240, 0.15)",
+        "--color-accent": "#86B2CE",
+        "--color-accent-soft": "rgba(134, 178, 206, 0.18)",
+        "--color-danger": "#E07D6B",
+        "--color-ok": "#8FC17B",
+        "--shadow-soft": "0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 30px -14px rgba(0, 0, 0, 0.50)",
+        "--cat-work": "#74A2C6",
+        "--cat-idea": "#EE9C60",
+        "--cat-life": "#82B263"
+      }
+    },
+    {
+      "id": "wabi",
+      "name": "侘寂亚麻 Wabi Linen",
+      "dot": "#97897A",
+      "light": {
+        "--color-bg": "#F3F2F1",
+        "--color-surface": "#FCFBF9",
+        "--color-surface-2": "#E8E6E2",
+        "--color-ink": "#1B1917",
+        "--color-ink-soft": "#55514B",
+        "--color-line": "rgba(27, 25, 23, 0.12)",
+        "--color-accent": "#A88C70",
+        "--color-accent-soft": "rgba(168, 140, 112, 0.18)",
+        "--color-danger": "#B45741",
+        "--color-ok": "#628A47",
+        "--shadow-soft": "0 1px 2px rgba(27, 25, 23, 0.06), 0 12px 28px -14px rgba(27, 25, 23, 0.18)",
+        "--cat-work": "#5E8FB4",
+        "--cat-idea": "#DE8B49",
+        "--cat-life": "#6FA04F"
+      },
+      "dark": {
+        "--color-bg": "#11100F",
+        "--color-surface": "#1A1817",
+        "--color-surface-2": "#262320",
+        "--color-ink": "#FAF9F7",
+        "--color-ink-soft": "#B5B2AC",
+        "--color-line": "rgba(238, 234, 228, 0.15)",
+        "--color-accent": "#C4AC90",
+        "--color-accent-soft": "rgba(196, 172, 144, 0.18)",
+        "--color-danger": "#DC8470",
+        "--color-ok": "#98BC80",
+        "--shadow-soft": "0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 30px -14px rgba(0, 0, 0, 0.50)",
+        "--cat-work": "#74A2C6",
+        "--cat-idea": "#EE9C60",
+        "--cat-life": "#82B263"
+      }
+    }
+  ],
+  "ui_schemes": [
+    {
+      "id": "indigo",
+      "name": "靛蓝 Indigo",
+      "dot": "#6C8CFF",
+      "light": {
+        "--color-accent": "#5B76E8",
+        "--color-accent-soft": "rgba(91, 118, 232, 0.16)",
+        "--cat-work": "#8493B8",
+        "--cat-idea": "#9AA3C8",
+        "--cat-life": "#8F9DB5"
+      },
+      "dark": {
+        "--color-accent": "#8FA4FF",
+        "--color-accent-soft": "rgba(143, 164, 255, 0.18)",
+        "--cat-work": "#8E9DC4",
+        "--cat-idea": "#A3AEDC",
+        "--cat-life": "#97A5C2"
+      }
+    },
+    {
+      "id": "jade",
+      "name": "青碧 Jade",
+      "dot": "#4FB39A",
+      "light": {
+        "--color-accent": "#35856F",
+        "--color-accent-soft": "rgba(53, 133, 111, 0.18)",
+        "--cat-work": "#6F9A8D",
+        "--cat-idea": "#A2BFB6",
+        "--cat-life": "#86AC9F"
+      },
+      "dark": {
+        "--color-accent": "#7FD4BC",
+        "--color-accent-soft": "rgba(127, 212, 188, 0.18)",
+        "--cat-work": "#7FB3A4",
+        "--cat-idea": "#A6CFC2",
+        "--cat-life": "#8FC1B1"
+      }
+    },
+    {
+      "id": "amethyst",
+      "name": "紫雾 Amethyst",
+      "dot": "#9B7BD4",
+      "light": {
+        "--color-accent": "#7B5EA7",
+        "--color-accent-soft": "rgba(123, 94, 167, 0.18)",
+        "--cat-work": "#9585B0",
+        "--cat-idea": "#A99BC2",
+        "--cat-life": "#A08FB8"
+      },
+      "dark": {
+        "--color-accent": "#B9A2E4",
+        "--color-accent-soft": "rgba(185, 162, 228, 0.18)",
+        "--cat-work": "#A292C4",
+        "--cat-idea": "#BCAFDA",
+        "--cat-life": "#AE9CD0"
+      }
+    },
+    {
+      "id": "rose",
+      "name": "藕粉 Rose",
+      "dot": "#D98BA4",
+      "light": {
+        "--color-accent": "#B5657D",
+        "--color-accent-soft": "rgba(181, 101, 125, 0.18)",
+        "--cat-work": "#A8798A",
+        "--cat-idea": "#CDA5B2",
+        "--cat-life": "#BB8FA0"
+      },
+      "dark": {
+        "--color-accent": "#E39CB4",
+        "--color-accent-soft": "rgba(227, 156, 180, 0.18)",
+        "--cat-work": "#C9909F",
+        "--cat-idea": "#E4B3C2",
+        "--cat-life": "#D6A0AF"
+      }
+    },
+    {
+      "id": "amber",
+      "name": "麦金 Amber",
+      "dot": "#D9A24E",
+      "light": {
+        "--color-accent": "#9E6F22",
+        "--color-accent-soft": "rgba(158, 111, 34, 0.18)",
+        "--cat-work": "#A5824F",
+        "--cat-idea": "#C7AC82",
+        "--cat-life": "#B49365"
+      },
+      "dark": {
+        "--color-accent": "#E0B264",
+        "--color-accent-soft": "rgba(224, 178, 100, 0.18)",
+        "--cat-work": "#C2A172",
+        "--cat-idea": "#E0C08D",
+        "--cat-life": "#D0AE7E"
+      }
+    },
+    {
+      "id": "sage",
+      "name": "苍绿 Sage",
+      "dot": "#93B06F",
+      "light": {
+        "--color-accent": "#6D8A4F",
+        "--color-accent-soft": "rgba(109, 138, 79, 0.18)",
+        "--cat-work": "#849570",
+        "--cat-idea": "#ACB796",
+        "--cat-life": "#97A57F"
+      },
+      "dark": {
+        "--color-accent": "#A9C185",
+        "--color-accent-soft": "rgba(169, 193, 133, 0.18)",
+        "--cat-work": "#9DB07E",
+        "--cat-idea": "#C0CE9F",
+        "--cat-life": "#ADC08D"
+      }
+    }
+  ]
+}

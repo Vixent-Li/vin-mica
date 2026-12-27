@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* ============================================================
+ * 基础层 / 组件层（Bento 禅意 Mono）
+ * - 设计令牌（色板 / 圆角 / 缓动）唯一事实源：theme.css（先于本文件导入，
+ *   保证 Tailwind 工具类在同等优先级下可以覆盖组件类）；
+ * - 无边框透明窗口：body 不上底色，由页面根容器绘制圆角底板；
+ * - 红线：无大面积 backdrop-filter、无外部资源（元指令 4.1 / 4.3）。
+ * ============================================================ */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--color-ink);
+    transition: color var(--duration-soft) var(--ease-soft);
+  }
+
+  /* 水波涟漪需要定位上下文与裁切 */
+  button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+@layer components {
+  /* 云母玻璃 Bento 卡片：内嵌 1px 冰晶折射高光 + 微点几何底纹 + 悬停随动微光 */
+  .bento-card {
+    position: relative;
+    border-radius: var(--radius-bento);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-soft);
+    transition:
+      background-color var(--duration-soft) var(--ease-soft),
+      border-color var(--duration-soft) var(--ease-soft),
+      box-shadow var(--duration-soft) var(--ease-soft),
+      transform var(--duration-soft) var(--ease-bounce);
+  }
+
+  /* 微点几何底纹（负 z-index：压在文字之下、底色之上） */
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: radial-gradient(var(--mica-dot) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  /* 悬停随动微光层（radial-gradient 跟随 --mx/--my，纯合成层） */
+  .bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      var(--glow-follow),
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-soft) var(--ease-soft);
+    pointer-events: none;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 var(--glass-edge-strong), var(--shadow-hover);
+  }
+
+  .bento-card:hover::after {
+    opacity: 1;
+  }
+}

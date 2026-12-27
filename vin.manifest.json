@@ -1,0 +1,16 @@
+{
+  "id": "vin-mica",
+  "name": "VIN-Mica",
+  "version": "0.1.0",
+  "description": "Windows 云母玻璃桌面「明日计划 + 灵感便签」：Bento 卡片工作台、跨日结转、闹钟与专注，本地优先离线可用",
+  "repo_visibility": "public",
+  "desktop_shell": "pywebview",
+  "design": { "pack": "vin-mica-glass" },
+  "stack": { "backend": "pywebview", "frontend": "nextjs", "database": "sqlite" },
+  "ports": { "backend": 8101, "frontend": 3101 },
+  "commands": {
+    "dev_backend": ".venv\\Scripts\\python.exe main.py",
+    "dev_frontend": "npm run dev -- -p 3101"
+  },
+  "health_check": "/api/health"
+}

@@ -1,0 +1,35 @@
+# ---------- 本地数据（数据库 / 窗口状态，不入库） ----------
+data/*
+!data/.gitkeep
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---------- 前端 ----------
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# ---------- 打包产物 ----------
+build/
+dist/
+release/
+
+# ---------- 开发 / 内部资产（本地保留，不入库） ----------
+AGENTS.md
+docs/
+scripts/seed_demo_data.py
+*.vbs
+*.bat
+
+# ---------- 系统 / 编辑器 ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

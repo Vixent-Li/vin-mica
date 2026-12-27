@@ -1,0 +1,6 @@
+# VIN-Mica 桌面宿主依赖（Python 3.10+）
+# Windows 下 pywebview 使用 WebView2（Edge Chromium）内核，需系统已安装 WebView2 Runtime。
+pywebview>=5.1
+pystray>=0.19.5
+Pillow>=10.3
+pythonnet>=3.0; sys_platform == "win32"

@@ -1,0 +1,934 @@
+/* ============================================================
+ * theme.css —— Bento 禅意 Mono · 结构层（组件类 / 微交互 / 缩放标尺）
+ * 取值层（配色/材质/圆角/动效）在 pack.css：vin-mica-glass 风格包 L2 取值层。
+ * 由 layout.tsx 晚于 globals.css 导入，覆盖并补全令牌契约。
+ * 红线：无 backdrop-filter / filter: blur / 外部字体 / 图片资源；
+ *       无大面积阴影；圆角 10px~18px（chip 胶囊除外）（元指令 4）
+ * ============================================================ */
+
+/* ---------- 一、入场 / Toast 微交互（全部 var(--ease-soft) 缓动） ---------- */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 卡片入场：translateY(8px) + 淡入，320ms */
+.anim-slide-in {
+  animation: slide-in var(--duration-slow) var(--ease-soft) both;
+}
+
+/* 柔和淡入 */
+.anim-fade-in {
+  animation: fade-in var(--duration-soft) var(--ease-jelly) both;
+}
+
+/* Toast 胶囊：上滑淡入 / 渐隐 */
+.anim-toast-in {
+  animation: toast-in var(--duration-soft) var(--ease-soft) both;
+}
+
+.anim-toast-out {
+  animation: toast-out var(--duration-soft) var(--ease-soft) both;
+}
+
+/* ---------- 四、展开动画助手（0fr ↔ 1fr 网格行高过渡） ---------- */
+.expand-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-jelly),
+    opacity var(--duration-soft) var(--ease-soft);
+}
+
+.expand-grid.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand-grid > .expand-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ---------- 五、焦点描边（低饱和 accent，无蓝光默认样式） ---------- */
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.focus-ring:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- 六、方形图标按钮 ---------- */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    color var(--duration-soft) var(--ease-soft),
+    border-color var(--duration-soft) var(--ease-soft),
+    transform var(--duration-soft) var(--ease-soft);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------- 七、胶囊按钮（默认态 / 激活态，细描边 + 微填充） ---------- */
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-chip);
+  background-color: transparent;
+  color: var(--color-ink-soft);
+  font-size: 15px; /* L1 字号地板（2026-12-27 由 12px 升格） */
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    border-color var(--duration-soft) var(--ease-soft),
+    color var(--duration-soft) var(--ease-soft);
+}
+
+.chip-btn:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+/* 激活态：accent 细描边 + 柔和微填充（须置于 .chip-btn 之后以覆盖） */
+.chip-btn-active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* ---------- 八、Bento 自定义复选框（约 17px，圆角 6px） ---------- */
+.check-bento {
+  position: relative;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    border-color var(--duration-soft) var(--ease-soft);
+}
+
+.check-bento:hover {
+  border-color: var(--color-accent);
+}
+
+.check-bento:checked {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+/* 柔和对勾（旋转描边法，勾选时由中心淡出） */
+.check-bento::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--check-mark);
+  border-width: 0 1.6px 1.6px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.5);
+  transition:
+    opacity var(--duration-soft) var(--ease-soft),
+    transform var(--duration-soft) var(--ease-jelly);
+}
+
+.check-bento:checked::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+/* ---------- 九、辅助类：极细描边 / 无拖拽 / pywebview 拖拽区 ---------- */
+.hairline {
+  border: 1px solid var(--color-line);
+}
+
+.no-drag {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.pywebview-drag-region {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* ---------- 十、自定义细滚动条（低饱和、圆角、hover 微亮） ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-soft) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-chip);
+  background-color: var(--color-ink-soft);
+  background-clip: padding-box;
+  transition: background-color var(--duration-soft) var(--ease-soft);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink);
+}
+
+/* ---------- 十一、无障碍：系统偏好减少动效时收敛动画与过渡 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .anim-slide-in,
+  .anim-fade-in,
+  .anim-toast-in,
+  .anim-toast-out {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .expand-grid,
+  .icon-btn,
+  .chip-btn,
+  .check-bento,
+  .check-bento::after {
+    transition-duration: 1ms;
+  }
+}
+
+/* ============================================================
+ * 十二、Phase 3 双维度主题扩展
+ * - 状态圆点映射默认值（可被 desktop/themes.json 注入的同名变量覆盖）；
+ * - 换肤过渡：颜色类属性全量平滑（零闪烁、零重排）。
+ * ============================================================ */
+
+:root {
+  --cat-work: #8a9aa2;
+  --cat-idea: #c79a6b;
+  --cat-life: #8fa98c;
+}
+
+[data-theme='dark'] {
+  --cat-work: #97a6ad;
+  --cat-idea: #cfa77f;
+  --cat-life: #9ab295;
+}
+
+*,
+*::before,
+*::after {
+  /* 性能收敛：全局仅过渡颜色类属性（box-shadow 交由 .bento-card 等组件自行声明） */
+  transition-property: color, background-color, border-color, fill, stroke;
+  transition-duration: var(--duration-soft);
+  transition-timing-function: var(--ease-soft);
+}
+
+/* ============================================================
+ * 十三、Phase 4：云母果冻玻璃 + 流光呼吸 + 全局字号缩放
+ * 红线：不用 backdrop-filter / filter blur（低 GPU），流光一律
+ *       transform 硬件加速、零重排（元指令 4.3）
+ * ============================================================ */
+
+/* 全局字号缩放：A-/A+ 与 Ctrl+= / Ctrl+- 写入 --font-scale */
+html {
+  font-size: calc(16px * var(--font-scale, 1));
+  transition: font-size var(--duration-soft) var(--ease-soft);
+}
+
+/* ---------- 流光呼吸背景（Ambient Aurora Drift） ---------- */
+.aurora-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 58vmax;
+  height: 58vmax;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora-drift 26s var(--ease-soft) infinite alternate;
+}
+
+.aurora-blob--a {
+  top: -18vmax;
+  left: -14vmax;
+  background: radial-gradient(circle at center, var(--aurora-a), transparent 68%);
+  animation-duration: 26s;
+}
+
+.aurora-blob--b {
+  top: -12vmax;
+  right: -18vmax;
+  background: radial-gradient(circle at center, var(--aurora-b), transparent 68%);
+  animation-duration: 32s;
+  animation-delay: -8s;
+}
+
+.aurora-blob--c {
+  bottom: -22vmax;
+  left: 18vmax;
+  background: radial-gradient(circle at center, var(--aurora-c), transparent 68%);
+  animation-duration: 38s;
+  animation-delay: -16s;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, 8%, 0) scale(1.05);
+  }
+}
+
+/* ---------- 液态流光（Liquid Shimmer）：进度条 / 激活胶囊 ---------- */
+.liquid-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 18%,
+    var(--shimmer-b) 50%,
+    transparent 82%
+  );
+  transform: translate3d(-110%, 0, 0);
+  animation: shimmer-flow 3.2s var(--ease-soft) infinite;
+}
+
+@keyframes shimmer-flow {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  60%,
+  100% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+/* ---------- 玻璃折射高光边（卡片顶部 1px 光线反射） ---------- */
+.glass-top-edge {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    var(--glass-edge) 22%,
+    var(--glass-edge) 78%,
+    transparent 96%
+  );
+  opacity: 0.85;
+  transition: opacity var(--duration-soft) var(--ease-soft);
+  pointer-events: none;
+}
+
+/* ============================================================
+ * 十四、Phase 5：零凹槽纯几何线 + 水波涟漪 + 呼吸灯
+ * ============================================================ */
+
+/* ---------- 子步骤行：透明 + 底部 1px 下框线，悬停流光展开 ---------- */
+.step-row {
+  position: relative;
+  background: transparent;
+  border-bottom: 1px solid var(--color-line);
+  transition: transform var(--duration-soft) var(--ease-bounce);
+}
+
+.step-row::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--color-accent), var(--cat-idea) 62%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-soft);
+}
+
+.step-row:hover::after {
+  transform: scaleX(1);
+}
+
+.step-row:hover {
+  transform: translateX(2px);
+}
+
+/* ---------- 快速录入台：通透云母 + 底部 1.5px 几何基线，聚焦流光点亮 ---------- */
+.quick-input-stage {
+  position: relative;
+}
+
+.quick-input-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1.5px;
+  background: var(--color-line);
+}
+
+.quick-input-stage::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--color-accent), var(--cat-idea) 58%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-soft);
+}
+
+.quick-input-stage:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* ---------- 灵感备注：排印引用样式（左 2.5px 竖标线 + 底部细分割线） ---------- */
+.memo-quote {
+  position: relative;
+  padding: 0.35rem 0 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.memo-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.75rem;
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--color-accent), var(--cat-idea));
+}
+
+/* ---------- 水波点按涟漪（Click Ripple） ---------- */
+.ripple-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-expand 560ms var(--ease-soft) forwards;
+}
+
+@keyframes ripple-expand {
+  from {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 呼吸灯微光状态点 ---------- */
+.breathe-dot {
+  position: relative;
+}
+
+.breathe-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.4;
+  animation: breathe-glow 2.6s var(--ease-soft) infinite;
+}
+
+@keyframes breathe-glow {
+  0%,
+  100% {
+    transform: scale(0.72);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 0.1;
+  }
+}
+
+/* ---------- 详情抽屉滑入（Glass 侧滑） ---------- */
+@keyframes slide-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.anim-slide-right {
+  animation: slide-right var(--duration-slow) var(--ease-jelly) both;
+}
+
+/* ============================================================
+ * 十五、Phase 7：Glass / Liquid 液态玻璃基座
+ * 系统后沿（DWM Mica/Acrylic）+ 局部浮层微模糊（blur ≤ 12px，红线允许）
+ * ============================================================ */
+
+/* 页面根：86% 底色，透出 DWM 系统材质（非全屏 blur，零页面 GPU） */
+.glass-root {
+  background-color: color-mix(in srgb, var(--color-bg) 86%, transparent);
+}
+
+/* 浮层玻璃面：半透明 + 微模糊 + 液态折射高光边 */
+.glass-surface {
+  background-color: color-mix(in srgb, var(--color-surface) 74%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-edge-liquid {
+  position: relative;
+}
+
+.glass-edge-liquid::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 3%,
+    var(--glass-edge-strong) 30%,
+    var(--glass-edge) 70%,
+    transparent 97%
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* 侧栏玻璃板（universal-standards.md §8 家族骨架） */
+.glass-sidebar {
+  background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 全屏玻璃遮罩（设置中心/关闭弹窗，局部允许 blur ≤ 12px） */
+.glass-mask {
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ============================================================
+ * 十六、家族界面骨架侧栏（universal-standards.md §8.2 二版终形态 + 用户七条）
+ * ① 品牌区 ② 明暗/中英分段钮 ③ 时间栏 ④ 功能块 ⑤ 实况信息栏
+ * 固定宽 280px / 收起 68px（图标化 + hover 延迟悬浮标题）；着色全 token。
+ * ============================================================ */
+
+.app-sidebar {
+  padding: 24px 16px;
+  gap: 26px;
+  transition: width var(--duration-soft) var(--ease-soft);
+}
+
+/* 侧栏子块不参与压缩（小高度窗口宁可滚动裁切也不挤扁行高） */
+.app-sidebar > * {
+  flex: 0 0 auto;
+}
+
+.app-sidebar--collapsed {
+  padding: 24px 8px;
+}
+
+/* ---------- hover 悬浮标题（约 0.4s 延迟浮现，默认隐藏；严禁原生 title） ---------- */
+[data-tip] {
+  position: relative;
+}
+
+/* 覆盖全局 button 溢出裁切：气泡需探出按钮边界 */
+button[data-tip] {
+  overflow: visible;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out 400ms;
+  z-index: 60;
+  box-shadow: var(--shadow-hover);
+}
+
+[data-tip]:hover::after {
+  opacity: 1;
+}
+
+/* ---------- ① 品牌区（LOGO + 收起/展开钮；收起态纵向堆叠） ---------- */
+.app-sidebar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.app-sidebar__brand > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-sidebar__logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.app-sidebar--collapsed .app-sidebar__brand > div {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- ② 分段双选钮（明暗 / 中英，恒定单行两组均分） ---------- */
+.app-sidebar__appearance {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.seg-group {
+  display: inline-flex;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  padding: 7px 8px;
+  border: none;
+  background: none;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    color var(--duration-soft) var(--ease-soft);
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--color-line);
+}
+
+.seg-btn:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+/* 激活态沿用 chip-btn-active 语言：accent 细描边感 + 柔和微填充 */
+.seg-btn--active {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.seg-btn--active:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.seg-btn--wide {
+  width: 100%;
+  padding: 8px 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.app-sidebar--collapsed .seg-btn {
+  height: 42px;
+  padding: 0;
+}
+
+/* ---------- ③ 时间栏（时分秒 > 年月日 > 时区下拉，三级字号） ---------- */
+.time-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bento);
+  background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+}
+
+.time-strip__time {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-strip__date {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* 自绘时区下拉（玻璃风；菜单悬浮于侧栏之上） */
+.tz-select {
+  position: relative;
+  margin-top: 2px;
+}
+
+.tz-select__btn {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-family: 'Roboto Mono', 'Noto Sans SC', monospace;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-soft) var(--ease-soft),
+    color var(--duration-soft) var(--ease-soft);
+}
+
+.tz-select__btn:hover,
+.tz-select__btn--open {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.tz-select__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 232px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-hover);
+  z-index: 70;
+}
+
+.tz-select__item {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-soft);
+  font-family: 'Roboto Mono', 'Noto Sans SC', monospace;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    color var(--duration-soft) var(--ease-soft);
+}
+
+.tz-select__item:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.tz-select__item--active {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.tz-select__item--active:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* ---------- ④ 功能块（日期捷径 + 设置入口，行高 ≥1.6、间距充足） ---------- */
+.app-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* 小高度窗口：导航区内部滚动兜底，品牌/时间栏/状态灯始终可见 */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-sidebar--collapsed .app-sidebar__nav {
+  gap: 12px;
+}
+
+/* 侧栏条目行：行高 1.75 / 内距 15px×16px（§8.2 七条 3 密度）。
+   注意：theme.css 为非分层样式，须在此给值，Tailwind 工具类对同属性不生效。 */
+.app-sidebar .chip-btn {
+  padding: 15px 16px;
+  line-height: 1.75;
+}
+
+.app-sidebar--collapsed .chip-btn {
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ---------- ⑤ 实况信息栏（状态灯 + 版本/存储/版权，居中排布） ---------- */
+.system-block {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.system-block__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.system-block__meta {
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  /* 混排行：拉丁走等宽，中文回落思源黑体（不掉系统兜底字） */
+  font-family: 'Roboto Mono', 'Noto Sans SC', 'Microsoft YaHei', monospace;
+}
+
+.status-lamp {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid var(--color-line);
+  background-color: var(--color-ink-soft);
+  transition:
+    background-color var(--duration-soft) var(--ease-soft),
+    box-shadow var(--duration-soft) var(--ease-soft);
+}
+
+.status-lamp--ok {
+  background-color: var(--color-ok);
+  box-shadow: 0 0 10px var(--color-ok);
+}
+
+.status-lamp--err {
+  background-color: var(--color-error);
+  box-shadow: 0 0 10px var(--color-error);
+}
+
+.status-lamp--pending {
+  opacity: 0.5;
+}
