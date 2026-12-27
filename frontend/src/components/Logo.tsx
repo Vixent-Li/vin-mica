@@ -84,7 +84,7 @@ export default function Logo({ size = 'md', badge = '标签 · 计划', markOnly
     <span
       aria-label="VIN-Mica"
       className={`inline-flex select-none items-center ${className}`}
-      style={{ gap: s.gapPx, ...style }}
+      style={{ gap: s.gapPx, color: 'var(--color-ink)', ...style }}
     >
       <BrandMark size={s.mark} />
       {!markOnly && <BrandWordmark height={s.wordHeight} className="text-ink" />}

@@ -561,8 +561,8 @@ async function mockInvoke(method: string, args: unknown[]): Promise<Envelope> {
       // Dev Mock：无内嵌服务无发布通道，固定提示"已是最新"
       return done({
         frozen: false,
-        current: 'Beta 0.1.0',
-        latest: 'Beta 0.1.0',
+        current: 'Beta 0.1.1',
+        latest: 'Beta 0.1.1',
         has_update: false,
         zip_name: '',
         zip_ready: false,

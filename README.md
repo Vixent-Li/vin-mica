@@ -27,7 +27,7 @@ A small desktop app for planning tomorrow and jotting down ideas as they come. E
 
 ## Install
 
-1. Download `VIN-Mica-v0.1.0-win64.zip` from [Releases](https://github.com/Vixent-Li/vin-mica/releases) and unzip it anywhere.
+1. Download `VIN-Mica-v0.1.1-win64.zip` from [Releases](https://github.com/Vixent-Li/vin-mica/releases) and unzip it anywhere.
 2. If the app asks, run `install-redist.ps1` once to install WebView2 Runtime / VC++ x64.
 3. Run `VIN-Mica.exe`. Your data lives in the `data/` folder next to it.
 

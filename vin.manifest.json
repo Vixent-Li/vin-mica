@@ -1,7 +1,7 @@
 {
   "id": "vin-mica",
   "name": "VIN-Mica",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Windows 云母玻璃桌面「明日计划 + 灵感便签」：Bento 卡片工作台、跨日结转、闹钟与专注，本地优先离线可用",
   "repo_visibility": "public",
   "desktop_shell": "pywebview",
